@@ -45,3 +45,8 @@ obj-$(CONFIG_ICNSS2) += icnss2/
 obj-$(CONFIG_CNSS_GENL) += cnss_genl/
 obj-$(CONFIG_WCNSS_MEM_PRE_ALLOC) += cnss_prealloc/
 obj-y += cnss_utils/
+
+# WLAN_MAC
+obj-$(CONFIG_GOOGLE_WLAN_MAC) += wlan_mac/
+
+KBUILD_CPPFLAGS += -I$(WLAN_PLATFORM_ROOT)/inc
