@@ -848,11 +848,13 @@ static void icnss_send_wlan_boot_init(void)
 	icnss_pr_info("sent wlan boot init command\n");
 }
 
+#if 0
 static void icnss_send_wlan_boot_complete(void)
 {
 	send_wlan_state(GMI_MGR_WLAN_BOOT_COMPLETE);
 	icnss_pr_info("sent wlan boot complete command\n");
 }
+#endif
 
 static void icnss_wait_for_slate_complete(struct icnss_priv *priv)
 {
@@ -866,9 +868,11 @@ static void icnss_wait_for_slate_complete(struct icnss_priv *priv)
 	icnss_send_wlan_boot_init();
 }
 #else
+#if 0
 static void icnss_send_wlan_boot_complete(void)
 {
 }
+#endif
 
 static void icnss_wait_for_slate_complete(struct icnss_priv *priv)
 {
@@ -1223,8 +1227,10 @@ static int icnss_driver_event_fw_ready_ind(struct icnss_priv *priv, void *data)
 		goto out;
 	}
 
+#if 0
 	if (priv->is_slate_rfa && test_bit(ICNSS_SLATE_UP, &priv->state))
 		icnss_send_wlan_boot_complete();
+#endif
 
 	if (test_bit(ICNSS_PD_RESTART, &priv->state)) {
 		ret = icnss_pd_restart_complete(priv);
