@@ -369,11 +369,6 @@ struct icnss_ramdump_info {
 	struct device *dev;
 };
 
-#ifndef SLATE_MODULE_ENABLED
-struct seb_notif_info {
-};
-#endif
-
 struct icnss_priv {
 	uint32_t magic;
 	struct platform_device *pdev;
