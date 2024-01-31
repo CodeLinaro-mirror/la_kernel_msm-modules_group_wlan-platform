@@ -1,6 +1,6 @@
 load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
-load("//msm-kernel:target_variants.bzl", "get_all_variants")
+load("//private/msm-google:target_variants.bzl", "get_all_variants")
 
 _default_module_enablement_list = [
     "cnss_nl",
@@ -108,14 +108,14 @@ def _define_modules_for_target_variant(target, variant):
                 },
             },
             out = "cnss2.ko",
-            kernel_build = "//msm-kernel:{}".format(tv),
+            kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
             deps = [
-                "//vendor/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
+                "//private/msm-google-modules/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
                 ":{}_cnss_utils".format(tv),
                 ":{}_cnss_prealloc".format(tv),
                 ":{}_wlan_firmware_service".format(tv),
                 ":{}_cnss_plat_ipc_qmi_svc".format(tv),
-                "//msm-kernel:all_headers",
+                "//private/msm-google:all_headers",
                 ":wlan-platform-headers",
             ],
         )
@@ -146,12 +146,12 @@ def _define_modules_for_target_variant(target, variant):
                 },
             },
             out = "icnss2.ko",
-            kernel_build = "//msm-kernel:{}".format(tv),
+            kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
             deps = [
                 ":{}_cnss_utils".format(tv),
                 ":{}_cnss_prealloc".format(tv),
                 ":{}_wlan_firmware_service".format(tv),
-                "//msm-kernel:all_headers",
+                "//private/msm-google:all_headers",
                 ":wlan-platform-headers",
             ],
         )
@@ -166,9 +166,9 @@ def _define_modules_for_target_variant(target, variant):
         kconfig = "cnss_genl/Kconfig",
         defconfig = defconfig,
         out = "cnss_nl.ko",
-        kernel_build = "//msm-kernel:{}".format(tv),
+        kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
         deps = [
-            "//msm-kernel:all_headers",
+            "//private/msm-google:all_headers",
             ":wlan-platform-headers",
         ],
     )
@@ -186,9 +186,9 @@ def _define_modules_for_target_variant(target, variant):
         kconfig = "cnss_prealloc/Kconfig",
         defconfig = defconfig,
         out = "cnss_prealloc.ko",
-        kernel_build = "//msm-kernel:{}".format(tv),
+        kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
         deps = [
-            "//msm-kernel:all_headers",
+            "//private/msm-google:all_headers",
             ":wlan-platform-headers",
         ],
     )
@@ -205,9 +205,9 @@ def _define_modules_for_target_variant(target, variant):
         kconfig = "cnss_utils/Kconfig",
         defconfig = defconfig,
         out = "cnss_utils.ko",
-        kernel_build = "//msm-kernel:{}".format(tv),
+        kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
         deps = [
-            "//msm-kernel:all_headers",
+            "//private/msm-google:all_headers",
             ":wlan-platform-headers",
         ],
     )
@@ -224,8 +224,8 @@ def _define_modules_for_target_variant(target, variant):
         kconfig = "cnss_utils/Kconfig",
         defconfig = defconfig,
         out = "wlan_firmware_service.ko",
-        kernel_build = "//msm-kernel:{}".format(tv),
-        deps = ["//msm-kernel:all_headers"],
+        kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
+        deps = ["//private/msm-google:all_headers"],
     )
 
     module = "cnss_utils"
@@ -241,8 +241,8 @@ def _define_modules_for_target_variant(target, variant):
             kconfig = "cnss_utils/Kconfig",
             defconfig = defconfig,
             out = "cnss_plat_ipc_qmi_svc.ko",
-            kernel_build = "//msm-kernel:{}".format(tv),
-            deps = ["//msm-kernel:all_headers"],
+            kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
+            deps = ["//private/msm-google:all_headers"],
         )
     tv = "{}_{}".format(target, variant)
     copy_to_dist_dir(
